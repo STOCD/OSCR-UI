@@ -16,9 +16,9 @@ services:
       - /bin/sh
       - -c
       - |
+        mkdir -p /build
         cd /build
-        cd /build
-        cp -r /mnt/distribution/ /mnt/assets/ /mnt/OSCRUI/ /mnt/main.py /mnt/pyproject.toml /mnt/LICENSE /mnt/README.md ./
+        cp -r /mnt/distribution/ /mnt/assets/ /mnt/locales/ /mnt/OSCRUI/ /mnt/main.py /mnt/pyproject.toml /mnt/LICENSE /mnt/README.md ./
         distribution/build_pyinstaller.sh
         distribution/debian/package_deb.sh
         mkdir -p /mnt/dist
