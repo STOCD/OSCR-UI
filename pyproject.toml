@@ -35,8 +35,12 @@ Repository = "https://github.com/STOCD/OSCR-UI.git"
 "Bug Tracker" = "https://github.com/STOCD/OSCR-UI/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["."]
-exclude = [ "/.dockerignore" ]  # somehow this is not correctly normalized in the wheel and rejected by pypi
+only-include = [
+    "main.py",
+    "assets",
+    "locales",
+    "OSCRUI"
+]
 
 [project.scripts]
 oscr = "main:Launcher.launch"
